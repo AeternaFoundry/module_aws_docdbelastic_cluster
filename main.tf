@@ -16,5 +16,14 @@ resource "aws_docdbelastic_cluster" "docdbelastic_clusters" {
   subnet_ids                   = each.value.subnet_ids
   tags                         = each.value.tags
   vpc_security_group_ids       = each.value.vpc_security_group_ids
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
